@@ -539,7 +539,7 @@ CREATE OR REPLACE package body pkg_dashboard_item_data as
                         -- required - type of the chart [string]
                         'type' value l_type,
                         -- optional - link when point of series is clicked [string]
-                        'link' value 'https://linktr.ee/ronny.weiss',
+                        'link' value null,
                         -- optional - set target for the link [_blank, _parent, _self, _top, name]
                         'linkTarget' value '_blank',
                         -- optional - color of series e.g. #ff0000 [string]
@@ -614,7 +614,7 @@ CREATE OR REPLACE package body pkg_dashboard_item_data as
                         -- required - type of the chart [string]
                         'type' value l_type,
                         -- optional - link when point of series is clicked [string]
-                        'link' value 'https://linktr.ee/ronny.weiss',
+                        'link' value null,
                         -- optional - set target for the link [_blank, _parent, _self, _top, name]
                         'linkTarget' value '_blank',
                         -- optional - color of series e.g. #ff0000 [string]
@@ -667,7 +667,7 @@ CREATE OR REPLACE package body pkg_dashboard_item_data as
                         -- required - type of the chart [string]
                         'type' value l_type,
                         -- optional - link when point of series is clicked [string]
-                        'link' value 'https://linktr.ee/ronny.weiss',
+                        'link' value null,
                         -- optional - set target for the link [_blank, _parent, _self, _top, name]
                         'linkTarget' value '_blank',
                         -- optional - color of series e.g. #ff0000 [string]
@@ -718,7 +718,7 @@ CREATE OR REPLACE package body pkg_dashboard_item_data as
                         -- required - type of the chart [string]
                         'type' value l_type,
                         -- optional - link when point of series is clicked [string]
-                        'link' value 'https://linktr.ee/ronny.weiss',
+                        'link' value null,
                         -- optional - set target for the link [_blank, _parent, _self, _top, name]
                         'linkTarget' value '_blank',
                         -- optional - color of series e.g. #ff0000 [string]
@@ -816,7 +816,7 @@ CREATE OR REPLACE package body pkg_dashboard_item_data as
                         -- required - type of the chart (bar, line, area, area-spline, area-step, scatter, pie, donut, gauge, polar, radar, spline, step, area-line-range, area-spline-range, area-step-range, candlestick, funnel, treemap, bubble) [string]
                         'type' value l_type,
                         -- optional - link when point of series is clicked [string]
-                        'link' value 'https://linktr.ee/ronny.weiss',
+                        'link' value null,
                         -- optional - set target for the link
                         -- _blank - URL is loaded into a new window, or tab. This is default
                         -- _parent - URL is loaded into the parent frame

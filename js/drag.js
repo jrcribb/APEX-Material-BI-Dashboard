@@ -44,6 +44,13 @@
         draggingClass: "bida-container--dragging",
         // class toggled on the dragged item (the ghost look — css/grid.css)
         ghostClass: "bida-container-item--dragging",
+        // class toggled on the CONTAINER while drag is ENABLED (persistent —
+        // not just during a gesture): drives the conditional touch-action rule
+        // in css/grid.css — enabled -> pan-y (vertical swipes over items scroll
+        // the page on phones), disabled -> auto (the browser claims every touch
+        // gesture: page scroll, horizontal pan inside item scrollers, pinch
+        // zoom). Maintained by the factory init + enable/disable/destroy below.
+        enabledClass: "bida-container--drag-enabled",
         // px of pointer movement before a drag starts (tells a click from
         // a drag — a pure click never lifts the item)
         startThreshold: 6,
@@ -467,9 +474,11 @@
         };
         const enable = () => {
             enabled = true;
+            pContainer.classList.add(options.enabledClass);
         };
         const disable = () => {
             enabled = false;
+            pContainer.classList.remove(options.enabledClass);
             if (dragEl) {
                 // a drag is in flight — cancel it gracefully (revert)
                 finishDrag(null, true);
@@ -480,10 +489,16 @@
                 finishDrag(null, true);
             }
             enabled = false;
+            pContainer.classList.remove(options.enabledClass);
             pContainer.removeEventListener("pointerdown", onPointerDown);
             detachGestureListeners();
         };
         pContainer.addEventListener("pointerdown", onPointerDown);
+        // keep the persistent enabled-state class in sync at init (the factory
+        // starts enabled — the engine only instantiates while isSortable)
+        if (enabled) {
+            pContainer.classList.add(options.enabledClass);
+        }
         return { enable, disable, destroy };
     };
 })(window);

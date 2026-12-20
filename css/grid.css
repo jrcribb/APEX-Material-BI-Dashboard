@@ -69,14 +69,30 @@
        were absolute and exactly content-sized; the vertical gap lives in the
        row span (updateGridRowSpans), not in margins */
     align-self: start;
-    /* drag support for touch + touchpad: browsers treat touchpad input as
-       touch on many setups — without this the scroll takeover fires
-       pointercancel mid-drag and the engine reverts the order (the ghost
-       snapping back to its start position). touch-action:none makes the
-       gesture reach the pointer-event pipeline instead. Trade-off: the page
-       cannot be scrolled by swiping OVER an item — scroll via the gaps,
-       the navbar or the scrollbar */
-    touch-action: none;
+    /* touch gesture policy lives in the conditional rule below
+       (.bida-container--drag-enabled .bida-container-item) — the default here
+       is auto: with drag DISABLED the browser claims every touch gesture
+       natively (page scroll, horizontal pan inside the item's overflow
+       scrollers, pinch zoom) */
+    touch-action: auto;
+}
+
+/* conditional touch-action (26.12.20): js/drag.js keeps the container class
+   in sync with the enabled state (factory init / enable / disable / destroy).
+   drag ENABLED -> pan-y: the browser claims VERTICAL swipes that start on an
+   item (that is what makes the page — and the items' internal overflow
+   scrollers: table/list/cards/note — scrollable on phones, where the 1-column
+   mobile layer means items cover nearly the viewport; the former blanket
+   touch-action:none made the page unscrollable by touch), while HORIZONTAL
+   gestures stay in the pointer-event pipeline for the engine; the engine's
+   pointercancel path reverts the order gracefully when the browser takes over
+   a vertical drag. drag DISABLED -> auto (the rule above): everything native.
+   Mouse/touchpad wheel input is unaffected either way (touch-action applies
+   to touch/pen pointers only). Vertical touch reorder in the 1-column layout
+   would need a long-press activation (engine-side hold timer + non-passive
+   touchmove preventDefault) — not implemented. */
+.bida-container--drag-enabled .bida-container-item {
+    touch-action: pan-y;
 }
 
 /* region-level status messages (no-data / error) are appended straight into

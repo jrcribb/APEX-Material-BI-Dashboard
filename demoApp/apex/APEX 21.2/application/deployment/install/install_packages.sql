@@ -47,6 +47,7 @@ wwv_flow_api.create_install_script(
 '',
 'end;',
 '',
+'',
 '/',
 '',
 '',
@@ -558,7 +559,7 @@ unistr('        -- Candlestick \2014 a coherent OHLC walk: each day''s open cont
 '                        -- required - type of the chart [string]',
 '                        ''type'' value l_type,',
 '                        -- optional - link when point of series is clicked [string]',
-'                        ''link'' value ''https://linktr.ee/ronny.weiss'',',
+'                        ''link'' value null,',
 '                        -- optional - set target for the link [_blank, _parent, _self, _top, name]',
 '                        ''linkTarget'' value ''_blank'',',
 '                        -- optional - color of series e.g. #ff0000 [string]',
@@ -606,7 +607,8 @@ unistr('                        -- required - data for y axis [number] \2014 the
 '                        greatest(',
 '                            walk.open_price,',
 '                            walk.close_price',
-'                        ) + round(dbms_random.valu'))
+'                        ) + round(dbms_random.value * 15) as high,',
+'         '))
 );
 wwv_flow_api.component_end;
 end;
@@ -623,8 +625,7 @@ wwv_flow_api.component_begin (
 wwv_flow_api.append_to_install_script(
  p_id=>wwv_flow_api.id(65493397342141171942)
 ,p_script_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'e * 15) as high,',
-'                        greatest(',
+'               greatest(',
 '                            1,',
 '                            least(',
 '                                walk.open_price,',
@@ -650,7 +651,7 @@ unistr('        -- Area-range family \2014 an ordered high >= mid >= low triple 
 '                        -- required - type of the chart [string]',
 '                        ''type'' value l_type,',
 '                        -- optional - link when point of series is clicked [string]',
-'                        ''link'' value ''https://linktr.ee/ronny.weiss'',',
+'                        ''link'' value null,',
 '                        -- optional - set target for the link [_blank, _parent, _self, _top, name]',
 '                        ''linkTarget'' value ''_blank'',',
 '                        -- optional - color of series e.g. #ff0000 [string]',
@@ -703,7 +704,7 @@ unistr('        -- Bubble \2014 2 series x 15 categories, z = bubble radius'),
 '                        -- required - type of the chart [string]',
 '                        ''type'' value l_type,',
 '                        -- optional - link when point of series is clicked [string]',
-'                        ''link'' value ''https://linktr.ee/ronny.weiss'',',
+'                        ''link'' value null,',
 '                        -- optional - set target for the link [_blank, _parent, _self, _top, name]',
 '                        ''linkTarget'' value ''_blank'',',
 '                        -- optional - color of series e.g. #ff0000 [string]',
@@ -754,7 +755,7 @@ unistr('                        -- required - ID that references the series [alp
 '                        -- required - type of the chart [string]',
 '                        ''type'' value l_type,',
 '                        -- optional - link when point of series is clicked [string]',
-'                        ''link'' value ''https://linktr.ee/ronny.weiss'',',
+'                        ''link'' value null,',
 '                        -- optional - set target for the link [_blank, _parent, _self, _top, name]',
 '                        ''linkTarget'' value ''_blank'',',
 '                        -- optional - color of series e.g. #ff0000 [string]',
@@ -853,7 +854,7 @@ unistr('                        -- required - data for y axis [number] \2014 the
 ||'ng]',
 '                        ''type'' value l_type,',
 '                        -- optional - link when point of series is clicked [string]',
-'                        ''link'' value ''https://linktr.ee/ronny.weiss'',',
+'                        ''link'' value null,',
 '                        -- optional - set target for the link',
 '                        -- _blank - URL is loaded into a new window, or tab. This is default',
 '                        -- _parent - URL is loaded into the parent frame',
@@ -1255,7 +1256,10 @@ unistr('                ''value'' value round(dbms_random.value(-10,30)) ||'' \0
 '                and p_in_type_id in ( ''chart'',',
 '                                      ''calendar'' )',
 '            then',
-'  '))
+'                return null;',
+'            when p_in_type_id = ''calendar'' then',
+'                return get_calendar_item_data;',
+'            '))
 );
 null;
 wwv_flow_api.component_end;
@@ -1273,10 +1277,7 @@ wwv_flow_api.component_begin (
 wwv_flow_api.append_to_install_script(
  p_id=>wwv_flow_api.id(65493397342141171942)
 ,p_script_clob=>wwv_flow_string.join(wwv_flow_t_varchar2(
-'              return null;',
-'            when p_in_type_id = ''calendar'' then',
-'                return get_calendar_item_data;',
-'            when p_in_type_id = ''list'' then',
+'when p_in_type_id = ''list'' then',
 '                return get_list_item_data;',
 '            when p_in_type_id = ''clock'' then',
 '                return get_clock_item_data;',
